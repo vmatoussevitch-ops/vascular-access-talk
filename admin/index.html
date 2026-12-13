@@ -1228,7 +1228,7 @@ function saveArticle() {
     linkInfo: getArtField('f-link-info'), linkRegister: getArtField('f-link-register'), linkCalendar: getArtField('f-link-calendar'),
   };
   const eid = document.getElementById('f-edit-id').value;
-  if(eid) { const idx=articles.findIndex(x=>String(x.id)===eid); if(idx!==-1){a.id=articles[idx].id;articles[idx]=a;} }
+  if(eid) { const idx=articles.findIndex(x=>String(x.id)===eid); if(idx!==-1){a.id=articles[idx].id;articles[idx]=Object.assign({},articles[idx],a);} }
   else { articles.unshift(a); }
   saveArticlesData(); 
   renderBlog(); 

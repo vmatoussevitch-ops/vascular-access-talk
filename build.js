@@ -168,6 +168,13 @@ function cleanExcerpt(t) {
     .filter(Boolean).map(function (p, i, arr) { return (i < arr.length - 1 && !/[.!?:;…]$/.test(p)) ? p + '.' : p; })
     .join(' ').replace(/\s{2,}/g, ' ').trim();
 }
+// Meta-Beschreibung: höchstens 155 Zeichen, am Wortende gekürzt, mit „…“
+function metaDescription(t) {
+  var s = cleanExcerpt(t).replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+  if (s.length <= 155) return s;
+  var cut = s.substring(0, 154).replace(/\s+\S*$/, '').replace(/[\s,;:\u2013\u2014-]+$/, '');
+  return cut + '\u2026';
+}
 function cleanBody(body, title, excerpt) {
   var lines = String(body || '').split('\n');
   var norm = function (s) { return String(s || '').replace(/^\s*#+\s*/, '').replace(/[*_]/g, '').trim().toLowerCase(); };
@@ -250,9 +257,14 @@ function generateArticlePage(article, pageLang, allArticles) {
   };
 
   var title = langs[pageLang].title;
-  var excerpt = (pageLang === 'en'
-    ? (article.excerptEn || article.excerpt || '')
-    : (article.excerpt || article.excerptEn || '')).substring(0, 155);
+  // Suchmaschinen-Titel und -Beschreibung: optionale Felder seoTitle/seoTitleEn und
+  // metaDesc/metaDescEn überschreiben Titel bzw. Kurztext nur für <title>, og: und Schema.
+  // Die Überschrift (H1) und die Adresse (Slug) bleiben unverändert.
+  var seoTitle = cleanTitle(pageLang === 'en' ? article.seoTitleEn : article.seoTitle) || title;
+  var titleTag = (seoTitle + ' \u2013 Vascular Access Talk').length <= 70 ? seoTitle + ' \u2013 Vascular Access Talk' : seoTitle;
+  var excerpt = metaDescription(pageLang === 'en'
+    ? (article.metaDescEn || article.excerptEn || article.excerpt || '')
+    : (article.metaDesc || article.excerpt || article.excerptEn || ''));
   var cat = article.cat || 'Allgemeines';
   if (pageLang === 'en') cat = CAT_EN[cat] || cat;
   var date = article.date || '';
@@ -336,12 +348,12 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '<head>\n'
 + '<meta charset="UTF-8">\n'
 + '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-+ '<title>' + esc(title) + ' \u2013 Vascular Access Talk</title>\n'
++ '<title>' + esc(titleTag) + '</title>\n'
 + '<meta name="description" content="' + esc(excerpt) + '">\n'
 + '<meta name="author" content="' + esc(author) + '">\n'
 + '<link rel="canonical" href="' + pageUrl + '">\n'
 + hreflang
-+ '<meta property="og:title" content="' + esc(title) + ' \u2013 Vascular Access Talk">\n'
++ '<meta property="og:title" content="' + esc(titleTag) + '">\n'
 + '<meta property="og:description" content="' + esc(excerpt) + '">\n'
 + '<meta property="og:url" content="' + pageUrl + '">\n'
 + '<meta property="og:locale" content="' + (pageLang === 'en' ? 'en_US' : 'de_DE') + '">\n'
