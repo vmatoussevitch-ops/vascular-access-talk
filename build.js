@@ -69,7 +69,22 @@ function figureHtml(src, caption) {
   return '<figure class="article-figure"><img src="' + esc(src) + '" alt="' + esc(caption || '') + '" loading="lazy">' +
     (caption ? '<figcaption>' + inline(caption) + '</figcaption>' : '') + '</figure>';
 }
-function renderMarkdown(text, imgs) {
+// OP-Bilder: [OP-Bild 1 – Text] wird zunächst unscharf mit Hinweis gezeigt, Klick zeigt das Bild
+var SENSITIVE_LABEL = {
+  de: ['Intraoperatives Bild', 'Zum Anzeigen klicken'],
+  en: ['Intraoperative image', 'Click to view'],
+  ru: ['Интраоперационное изображение', 'Нажмите, чтобы посмотреть'],
+  he: ['תמונה מחדר הניתוח', 'לחצו לצפייה']
+};
+function sensitiveFigureHtml(src, caption, lang) {
+  var lab = SENSITIVE_LABEL[lang] || SENSITIVE_LABEL.en;
+  return '<figure class="article-figure sensitive-figure"><div class="sensitive-wrap">' +
+    '<img src="' + esc(src) + '" alt="' + esc(caption || lab[0]) + '" loading="lazy">' +
+    '<button type="button" class="sensitive-cover"><span class="sensitive-t">' + esc(lab[0]) + '</span>' +
+    '<span class="sensitive-s">' + esc(lab[1]) + '</span></button></div>' +
+    (caption ? '<figcaption>' + inline(caption) + '</figcaption>' : '') + '</figure>';
+}
+function renderMarkdown(text, imgs, lang) {
   imgs = imgs || [];
   var used = {};
   if (!text) text = '';
@@ -95,9 +110,10 @@ function renderMarkdown(text, imgs) {
       continue;
     }
     // [Bild 1] oder mit Unterschrift: [Bild 1 – Text] / [Bild 1: Text] / [Bild 1 | Text]
-    if ((m = line.match(/^\[\s*(?:bild|image|abbildung|figure|fig\.?)\s*(\d+)\s*(?:[–—:|-]\s*([^\]]*?))?\s*\]$/i))) {
-      var k = parseInt(m[1], 10) - 1;
-      if (imgs[k]) { out.push(figureHtml(imgs[k], m[2])); used[k] = true; }
+    // OP-Bild (unscharf, Klick zum Anzeigen): [OP-Bild 1 – Text] / [OP-Image 1 | Text] / [OP-Foto 1]
+    if ((m = line.match(/^\[\s*(op[-\s]?)?(?:bild|image|abbildung|figure|fig\.?|foto|photo)\s*(\d+)\s*(?:[–—:|-]\s*([^\]]*?))?\s*\]$/i))) {
+      var k = parseInt(m[2], 10) - 1;
+      if (imgs[k]) { out.push(m[1] ? sensitiveFigureHtml(imgs[k], m[3], lang) : figureHtml(imgs[k], m[3])); used[k] = true; }
       continue;
     }
     // Video: [Video: /pfad/datei.mp4 | Bildunterschrift]
@@ -236,22 +252,22 @@ function generateArticlePage(article, pageLang, allArticles) {
   var langs = {
     de: {
       title: article.title || article.titleEn || '',
-      body: renderMarkdown(article.body || article.bodyEn || '', article.extraImgs),
+      body: renderMarkdown(article.body || article.bodyEn || '', article.extraImgs, 'de'),
       dir: 'ltr'
     },
     en: {
       title: article.titleEn || article.title || '',
-      body: renderMarkdown(article.bodyEn || article.body || '', article.extraImgs),
+      body: renderMarkdown(article.bodyEn || article.body || '', article.extraImgs, 'en'),
       dir: 'ltr'
     },
     ru: {
       title: article.titleRu || article.titleEn || article.title || '',
-      body: renderMarkdown(article.bodyRu || article.bodyEn || article.body || '', article.extraImgs),
+      body: renderMarkdown(article.bodyRu || article.bodyEn || article.body || '', article.extraImgs, 'ru'),
       dir: 'ltr'
     },
     he: {
       title: article.titleHe || article.titleEn || article.title || '',
-      body: renderMarkdown(article.bodyHe || article.bodyEn || article.body || '', article.extraImgs),
+      body: renderMarkdown(article.bodyHe || article.bodyEn || article.body || '', article.extraImgs, 'he'),
       dir: 'rtl'
     }
   };
@@ -404,6 +420,7 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '.related-list a:hover{text-decoration:underline;}\n'
 + '.related-date{font-size:0.75rem;color:#8a7060;white-space:nowrap;}\n'
 + '.article-figure{margin:2rem 0;}\n'
++ '.sensitive-wrap{position:relative;overflow:hidden;} .sensitive-wrap img{filter:blur(24px) brightness(.55);transform:scale(1.08);transition:filter .3s,transform .3s;} .sensitive-cover{position:absolute;inset:0;width:100%;border:0;background:rgba(0,0,0,.25);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;font:inherit;text-align:center;padding:1rem;} .sensitive-t{font-family:\'Playfair Display\',serif;font-size:1.15rem;border:1px solid rgba(255,255,255,.8);padding:.45rem 1rem;} .sensitive-s{font-size:.85rem;opacity:.9;} .sensitive-figure.revealed .sensitive-wrap img{filter:none;transform:none;} .sensitive-figure.revealed .sensitive-cover{display:none;}\n'
 + '.article-box{background:#f6efe6;border-left:4px solid #c9a96e;padding:1.1rem 1.4rem;margin:1.8rem 0;border-radius:0 8px 8px 0;} .article-box p{margin:.4rem 0;} [dir="rtl"] .article-box{border-left:0;border-right:4px solid #c9a96e;border-radius:8px 0 0 8px;} .article-figure img{width:100%;height:auto;display:block;} .article-video video{display:block;max-width:100%;max-height:80vh;margin:0 auto;background:#000;} .article-figure figcaption{font-size:.9rem;color:#666;margin-top:.5rem;text-align:center;} .article-table-wrap{overflow-x:auto;margin:1.5rem 0;} .article-table{border-collapse:collapse;width:100%;font-size:.95rem;} .article-table th,.article-table td{padding:.55rem .8rem;border-bottom:1px solid #e5dccf;} .article-table thead th{background:#f6efe6;font-weight:600;border-bottom:2px solid #c9a96e;} [dir="rtl"] .article-table th,[dir="rtl"] .article-table td{text-align:right !important;}\n'
 + '.li-btn{background:#0077b5;color:#fff;padding:0.5rem 1.25rem;font-size:0.8rem;text-decoration:none;display:inline-block;}\n'
 + '<\/style>\n'
@@ -472,6 +489,11 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '    if (btn) { btn.className = (keys[i] === lang) ? "lang-btn active" : "lang-btn"; }\n'
 + '  }\n'
 + '}\n'
++ '// OP-Bilder: Klick hebt die Unschärfe auf (funktioniert auch nach Sprachwechsel)\n'
++ 'document.addEventListener("click", function (e) {\n'
++ '  var c = e.target.closest ? e.target.closest(".sensitive-cover") : null;\n'
++ '  if (c) { c.parentNode.parentNode.className += " revealed"; }\n'
++ '});\n'
 + 'var saved = PAGE.lang;\n'
 + 'try { saved = localStorage.getItem("vat_lang") || PAGE.lang; } catch (e) {}\n'
 + '// Wer bewusst Englisch gewählt hat, landet von der deutschen Seite auf der englischen\n'
