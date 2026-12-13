@@ -614,7 +614,7 @@ function generatePatientIndex(list) {
 + '  <p class="eyebrow">Patienteninformation</p>\n'
 + '  <h1>' + esc(PATIENT_LABEL) + '</h1>\n'
 + '  <p class="intro">Verst\u00e4ndliche Informationen rund um den Dialyseshunt \u2013 f\u00fcr Patientinnen und Patienten, ihre Angeh\u00f6rigen und alle, die sich auf eine Shuntoperation vorbereiten.</p>\n'
-+ '  <p class="author">Dr. med. Vladimir Matoussevitch \u00b7 Facharzt f\u00fcr Gef\u00e4\u00dfchirurgie \u00b7 \u00fcber 20 Jahre Erfahrung in der Dialysezugangschirurgie</p>\n'
++ '  <p class="author">Dr. V. Matoussevitch \u00b7 Facharzt f\u00fcr Gef\u00e4\u00dfchirurgie \u00b7 \u00fcber 20 Jahre Erfahrung in der Dialysezugangschirurgie</p>\n'
 + body + '\n'
 + '  <p class="note">Die Beitr\u00e4ge dienen der allgemeinen medizinischen Information und ersetzen keine individuelle \u00e4rztliche Beratung.</p>\n'
 + '</main>\n</body>\n</html>';
