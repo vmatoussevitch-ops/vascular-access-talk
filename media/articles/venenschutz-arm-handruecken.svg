@@ -68,17 +68,15 @@
 <path d="M600,650 L680,650 L682,684 L598,684 Z" fill="#f4e0d3"/>
 <line x1="600" y1="650" x2="598" y2="682" stroke="#c9a08a" stroke-width="2"/>
 <line x1="680" y1="650" x2="682" y2="682" stroke="#c9a08a" stroke-width="2"/>
-<path d="M610,650 C610,680 612,705 618,725" fill="none" stroke="#2f6fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M672,650 C672,680 670,710 666,735" fill="none" stroke="#2f6fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M618,725 C630,750 655,752 666,735" fill="none" stroke="#2f6fa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M618,725 C622,760 640,772 664,776" fill="none" stroke="#2f6fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M622,750 C622,790 612,790 612,830" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M636,766 C636,801 632,801 632,836" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M652,772 C652,804 652,804 652,836" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M664,776 C664,802 668,802 668,828" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M612,650 L612,710 C612,760 625,780 641,780 C657,780 670,760 672,720 L672,650" fill="none" stroke="#2f6fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M620,764 C620,809 610,809 610,854" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M632,777 C632,818 632,818 632,860" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M650,777 C650,817 654,817 654,858" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M662,765 C662,805 673,805 673,846" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M670,742 C670,774 696,774 696,806" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 <ellipse cx="641" cy="742" rx="64" ry="78" fill="none" stroke="#2e7d4f" stroke-width="2.5" stroke-dasharray="8 6"/>
-<line x1="560" y1="720" x2="626" y2="748" stroke="#7a7a7a" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M528,702 L562,716 L558,726 L524,712 Z" fill="#2e7d4f"/>
+<line x1="560" y1="732" x2="618" y2="750" stroke="#7a7a7a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M528,716 L562,728 L559,738 L525,726 Z" fill="#2e7d4f"/>
 <circle cx="730" cy="690" r="18" fill="#2e7d4f"/><path d="M721,690 L727,697 L740,683" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="780" y="942" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#a89888" text-anchor="end">vascularaccesstalk.com</text>
 </svg>
