@@ -1,30 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 860" width="800" height="860"><rect width="800" height="860" fill="#faf6ef"/>
 <text x="20" y="40" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#4d1520" text-anchor="start">Diese Venen schonen</text>
 <text x="20" y="64" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#6a5a50" text-anchor="start">Unterarm, Ellenbeuge und Oberarm: mögliche Venen für einen zukünftigen Shunt</text>
-<clipPath id="armclip"><path d="M20,130 C120,132 250,140 330,152 C430,162 560,175 640,182 C680,178 720,168 760,180 C790,190 792,255 760,265 C720,275 680,262 640,258 C560,262 430,278 330,290 C250,302 120,312 20,315 Z"/></clipPath>
-<path d="M20,130 C120,132 250,140 330,152 C430,162 560,175 640,182 C680,178 720,168 760,180 C790,190 792,255 760,265 C720,275 680,262 640,258 C560,262 430,278 330,290 C250,302 120,312 20,315 Z" fill="#f4e0d3" stroke="#c9a08a" stroke-width="2"/>
-<rect x="20" y="100" width="612" height="240" fill="#b08a50" opacity="0.16" clip-path="url(#armclip)"/>
-<line x1="632" y1="172" x2="632" y2="272" stroke="#b08a50" stroke-width="2"/>
-<path d="M640,197 C560,190 470,178 390,170 C330,165 250,155 160,148 C110,145 60,144 20,144" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M640,243 C560,246 470,252 390,262 C330,270 260,276 170,283" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M170,283 C110,288 60,290 20,291" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity="0.7"/>
-<path d="M398,171 C370,200 340,235 322,268" fill="none" stroke="#2f6fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M560,184 C552,205 552,240 560,262" fill="none" stroke="#4d1520" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
-<path d="M574,186 C566,207 566,240 574,262" fill="none" stroke="#4d1520" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-<path d="M24,112 L24,102 L628,102 L628,112" fill="none" stroke="#b08a50" stroke-width="2"/>
-<text x="326" y="94" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#4d1520" text-anchor="middle">Keine routinemäßigen Blutentnahmen, Infusionen oder Venenkatheter</text>
-<line x1="250" y1="154" x2="230" y2="190" stroke="#8a7060" stroke-width="1.2"/>
-<text x="230" y="207" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#2a1a1a" text-anchor="middle">Vena cephalica</text>
-<line x1="470" y1="253" x2="490" y2="330" stroke="#8a7060" stroke-width="1.2"/>
-<text x="490" y="348" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#2a1a1a" text-anchor="middle">Vena basilica</text>
-<line x1="345" y1="232" x2="330" y2="330" stroke="#8a7060" stroke-width="1.2"/>
-<text x="330" y="348" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Ellenbeuge</text>
-<text x="330" y="366" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#6a5a50" text-anchor="middle">(Vena mediana cubiti)</text>
-<line x1="552" y1="262" x2="610" y2="330" stroke="#8a7060" stroke-width="1.2"/>
-<text x="640" y="348" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Armband als Erinnerung</text>
-<text x="115" y="348" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Oberarm</text>
-<text x="20" y="395" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#8a7060" text-anchor="start">← Richtung Schulter</text>
-<text x="780" y="395" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#8a7060" text-anchor="end">Hand →</text>
+<clipPath id="armclip"><path d="M20,122 C70,112 130,104 190,110 C250,116 300,140 335,150 C360,154 380,140 420,140 C490,146 550,166 606,175 L606,241 C550,252 480,280 410,290 C380,293 350,296 325,298 C270,302 200,304 120,304 C80,304 50,306 20,308 Z"/></clipPath>
+<line x1="690" y1="178" x2="782" y2="168" stroke="#c9a08a" stroke-width="23" stroke-linecap="round"/>
+<line x1="694" y1="199" x2="796" y2="199" stroke="#c9a08a" stroke-width="23" stroke-linecap="round"/>
+<line x1="692" y1="221" x2="790" y2="228" stroke="#c9a08a" stroke-width="23" stroke-linecap="round"/>
+<line x1="684" y1="242" x2="764" y2="254" stroke="#c9a08a" stroke-width="23" stroke-linecap="round"/>
+<line x1="622" y1="180" x2="676" y2="132" stroke="#c9a08a" stroke-width="28" stroke-linecap="round"/>
+<line x1="690" y1="178" x2="782" y2="168" stroke="#f4e0d3" stroke-width="19" stroke-linecap="round"/>
+<line x1="694" y1="199" x2="796" y2="199" stroke="#f4e0d3" stroke-width="19" stroke-linecap="round"/>
+<line x1="692" y1="221" x2="790" y2="228" stroke="#f4e0d3" stroke-width="19" stroke-linecap="round"/>
+<line x1="684" y1="242" x2="764" y2="254" stroke="#f4e0d3" stroke-width="19" stroke-linecap="round"/>
+<line x1="622" y1="180" x2="676" y2="132" stroke="#f4e0d3" stroke-width="24" stroke-linecap="round"/>
+<path d="M20,122 C70,112 130,104 190,110 C250,116 300,140 335,150 C360,154 380,140 420,140 C490,146 550,166 606,175 L606,241 C550,252 480,280 410,290 C380,293 350,296 325,298 C270,302 200,304 120,304 C80,304 50,306 20,308 Z" fill="#f4e0d3" stroke="#c9a08a" stroke-width="2"/>
+<path d="M584,172 C620,172 660,165 700,170 C712,190 712,235 696,256 C660,262 620,250 584,246 Z" fill="#f4e0d3"/>
+<path d="M598,175 C625,172 650,168 662,167" fill="none" stroke="#c9a08a" stroke-width="2"/>
+<path d="M600,241 C630,252 660,260 694,256" fill="none" stroke="#c9a08a" stroke-width="2"/>
+<path d="M640,212 C660,206 680,208 694,214" fill="none" stroke="#c9a08a" stroke-width="1.2" opacity="0.7"/>
+<rect x="20" y="90" width="586" height="240" fill="#b08a50" opacity="0.13" clip-path="url(#armclip)"/>
+<path d="M338,176 C330,200 330,240 340,268" fill="none" stroke="#c9a08a" stroke-width="2" stroke-dasharray="1 0" opacity="0.9"/>
+<path d="M352,182 C346,205 346,236 354,260" fill="none" stroke="#c9a08a" stroke-width="1.2" opacity="0.6"/>
+<path d="M598,190 C540,178 480,168 420,162 C385,160 360,164 330,166 C280,150 220,132 160,126 C110,122 60,128 20,134" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M598,228 C540,240 470,262 410,272 C370,278 340,282 310,282 C260,284 220,286 180,288" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,288 C120,290 70,292 20,292" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity="0.7"/>
+<path d="M392,163 C370,195 340,240 318,281" fill="none" stroke="#2f6fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M560,214 C500,218 440,226 392,240 C375,246 365,252 360,252" fill="none" stroke="#2f6fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+<path d="M548,168 C540,195 540,240 548,268" fill="none" stroke="#4d1520" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+<path d="M24,322 L24,330 L300,330 L300,322" fill="none" stroke="#b08a50" stroke-width="2"/>
+<text x="162" y="350" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Oberarm</text>
+<path d="M306,322 L306,330 L380,330 L380,322" fill="none" stroke="#b08a50" stroke-width="2"/>
+<text x="343" y="350" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Ellenbeuge</text>
+<path d="M386,322 L386,330 L592,330 L592,322" fill="none" stroke="#b08a50" stroke-width="2"/>
+<text x="489" y="350" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Unterarm</text>
+<text x="306" y="94" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#4d1520" text-anchor="middle">Keine routinemäßigen Blutentnahmen, Infusionen oder Venenkatheter</text>
+<path d="M24,112 L24,102 L592,102 L592,112" fill="none" stroke="#b08a50" stroke-width="2"/>
+<line x1="230" y1="136" x2="215" y2="170" stroke="#8a7060" stroke-width="1.2"/>
+<text x="215" y="186" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#2a1a1a" text-anchor="middle">Vena cephalica</text>
+<line x1="250" y1="286" x2="236" y2="252" stroke="#8a7060" stroke-width="1.2"/>
+<text x="236" y="244" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#2a1a1a" text-anchor="middle">Vena basilica</text>
+<line x1="362" y1="214" x2="414" y2="208" stroke="#8a7060" stroke-width="1.2"/>
+<text x="418" y="212" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#2a1a1a" text-anchor="start">Vena mediana cubiti</text>
+<line x1="546" y1="268" x2="650" y2="300" stroke="#8a7060" stroke-width="1.2"/>
+<text x="655" y="304" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2a1a1a" text-anchor="start">Armband als</text>
+<text x="655" y="321" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2a1a1a" text-anchor="start">Erinnerung</text>
+<text x="20" y="385" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#8a7060" text-anchor="start">← Richtung Schulter</text>
+<text x="780" y="385" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#8a7060" text-anchor="end">Handfläche nach oben</text>
 <line x1="30" y1="420" x2="770" y2="420" stroke="#e2d6c4" stroke-width="1.5"/>
 <text x="20" y="465" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#2e7d4f" text-anchor="start">Bevorzugt für Blutentnahmen und Infusionen</text>
 <text x="20" y="489" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#6a5a50" text-anchor="start">Venen am Handrücken, wenn am geschützten Arm eine Punktion nötig ist</text>
