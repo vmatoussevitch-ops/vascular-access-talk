@@ -84,8 +84,9 @@ function sensitiveFigureHtml(src, caption, lang) {
     '<span class="sensitive-s">' + esc(lab[1]) + '</span></button></div>' +
     (caption ? '<figcaption>' + inline(caption) + '</figcaption>' : '') + '</figure>';
 }
-function renderMarkdown(text, imgs, lang) {
+function renderMarkdown(text, imgs, lang, opts) {
   imgs = imgs || [];
+  opts = opts || {};
   var used = {};
   if (!text) text = '';
   var lines = String(text).split('\n');
@@ -93,7 +94,15 @@ function renderMarkdown(text, imgs, lang) {
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i].replace(/\s+$/, '');
     if (line === '') continue;
-    if (line === '---') { out.push('<hr>'); continue; }
+    if (line === '---' || (opts.lists && /^\s*[⸻—–]{1,3}\s*$/.test(line))) { out.push('<hr>'); continue; }
+    // Aufzählung (nur wo eingeschaltet, z. B. Patienteninformation): Zeilen mit „* “, „- “ oder „• “
+    if (opts.lists && /^\s*[*\-•]\s+/.test(line)) {
+      var items = [];
+      while (i < lines.length && /^\s*[*\-•]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[*\-•]\s+/, '').replace(/\s+$/, '')); i++; }
+      i--;
+      out.push('<ul class="md-list">' + items.map(function (t) { return '<li>' + inline(t) + '</li>'; }).join('') + '</ul>');
+      continue;
+    }
     var m;
     // Kasten (z. B. Kurzfassung): aufeinanderfolgende Zeilen, die mit ">" beginnen
     if (/^>/.test(line)) {
@@ -226,12 +235,37 @@ function hasEn(a) {
   return !!(a.titleEn && a.bodyEn);
 }
 
+// Rubrik „Wissen für Patienten“: Artikel mit section: 'patienten'
+// erscheinen unter /patienten/ statt im Blog
+var PATIENT_SECTION = 'patienten';
+var PATIENT_LABEL = 'Wissen f\u00fcr Patienten';
+var PATIENT_BLOCKS = ['Grundlagen', 'Shuntarten', 'Probleme und Behandlung', 'Leben mit dem Shunt'];
+function isPatient(a) { return !!a && a.section === PATIENT_SECTION; }
+
 function dePath(a) {
-  return '/artikel/' + slugify(a.title || a.titleEn || 'artikel') + '/';
+  return (isPatient(a) ? '/patienten/' : '/artikel/') + slugify(a.title || a.titleEn || 'artikel') + '/';
 }
 
 function enPath(a) {
-  return hasEn(a) ? '/en/article/' + slugify(a.titleEn) + '/' : null;
+  return hasEn(a) ? (isPatient(a) ? '/en/patients/' : '/en/article/') + slugify(a.titleEn) + '/' : null;
+}
+
+// Einträge einer Aufzählung, die einem vorhandenen Patientenartikel entsprechen, verlinken
+function normTitle(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9\u00c0-\u024f\u0400-\u04ff\u0590-\u05ff]+/g, ' ').trim(); }
+function linkPatientItems(html, article, all) {
+  var targets = (all || []).filter(function (o) { return isPatient(o) && o !== article && (o.id === undefined || o.id !== article.id); });
+  if (!targets.length) return html;
+  return html.replace(/<li>([^<]+)<\/li>/g, function (m, text) {
+    var n = normTitle(text);
+    var hit = targets.find(function (o) {
+      return [o.title, o.titleEn, o.titleRu, o.titleHe].some(function (t) {
+        var nt = normTitle(t);
+        if (!nt || !n) return false;
+        return nt === n || (Math.min(nt.length, n.length) > 8 && (nt.indexOf(n) === 0 || n.indexOf(nt) === 0));
+      });
+    });
+    return hit ? '<li><a href="' + dePath(hit) + '">' + text + '</a></li>' : m;
+  });
 }
 
 var CAT_EN = { 'Allgemeines': 'General', 'AV-Fistel': 'AV Fistula', 'Prothesenshunt': 'AV Graft',
@@ -248,30 +282,35 @@ function generateArticlePage(article, pageLang, allArticles) {
   var pageUrl = pageLang === 'en' ? enUrl : deUrl;
   var slug = slugify(pageLang === 'en' ? article.titleEn : (article.title || article.titleEn || 'artikel'));
 
+  var patient = isPatient(article);
+  var mdOpts = { lists: patient };
   // Markdown rendered here, in Node. The browser only swaps ready HTML.
   var langs = {
     de: {
       title: article.title || article.titleEn || '',
-      body: renderMarkdown(article.body || article.bodyEn || '', article.extraImgs, 'de'),
+      body: renderMarkdown(article.body || article.bodyEn || '', article.extraImgs, 'de', mdOpts),
       dir: 'ltr'
     },
     en: {
       title: article.titleEn || article.title || '',
-      body: renderMarkdown(article.bodyEn || article.body || '', article.extraImgs, 'en'),
+      body: renderMarkdown(article.bodyEn || article.body || '', article.extraImgs, 'en', mdOpts),
       dir: 'ltr'
     },
     ru: {
       title: article.titleRu || article.titleEn || article.title || '',
-      body: renderMarkdown(article.bodyRu || article.bodyEn || article.body || '', article.extraImgs, 'ru'),
+      body: renderMarkdown(article.bodyRu || article.bodyEn || article.body || '', article.extraImgs, 'ru', mdOpts),
       dir: 'ltr'
     },
     he: {
       title: article.titleHe || article.titleEn || article.title || '',
-      body: renderMarkdown(article.bodyHe || article.bodyEn || article.body || '', article.extraImgs, 'he'),
+      body: renderMarkdown(article.bodyHe || article.bodyEn || article.body || '', article.extraImgs, 'he', mdOpts),
       dir: 'rtl'
     }
   };
 
+  if (patient) {
+    ['de', 'en', 'ru', 'he'].forEach(function (l) { langs[l].body = linkPatientItems(langs[l].body, article, allArticles); });
+  }
   var title = langs[pageLang].title;
   // Suchmaschinen-Titel und -Beschreibung: optionale Felder seoTitle/seoTitleEn und
   // metaDesc/metaDescEn überschreiben Titel bzw. Kurztext nur für <title>, og: und Schema.
@@ -283,6 +322,8 @@ function generateArticlePage(article, pageLang, allArticles) {
     : (article.metaDesc || article.excerpt || article.excerptEn || ''));
   var cat = article.cat || 'Allgemeines';
   if (pageLang === 'en') cat = CAT_EN[cat] || cat;
+  if (patient) cat = PATIENT_LABEL + (article.pblock ? ' \u00b7 ' + article.pblock : '');
+  var homeHref = patient ? '/patienten/' : '/';
   var date = article.date || '';
   var author = article.author || 'Dr. V. Matoussevitch';
   var img = article.img && (article.img.indexOf('data:image') === 0 || /\.(jpg|jpeg|png|webp)$/i.test(article.img)) ? article.img : '';
@@ -319,10 +360,12 @@ function generateArticlePage(article, pageLang, allArticles) {
 
   // „Weitere Artikel“: die drei neuesten anderen Artikel, Text je Sprache,
   // Links auf die Fassung in der Sprache dieser Seite
-  var RELATED_LABEL = { de: 'Weitere Artikel', en: 'More articles', ru: 'Другие статьи', he: 'מאמרים נוספים' };
+  var RELATED_LABEL = patient
+    ? { de: 'Weitere Patienteninformationen', en: 'More patient information', ru: 'Другие материалы для пациентов', he: 'מידע נוסף למטופלים' }
+    : { de: 'Weitere Artikel', en: 'More articles', ru: 'Другие статьи', he: 'מאמרים נוספים' };
   var others = sortArticles(allArticles || []).filter(function (x) {
-    return x !== article && (x.id === undefined || x.id !== article.id);
-  }).slice(0, 3);
+    return x !== article && (x.id === undefined || x.id !== article.id) && isPatient(x) === patient;
+  }).slice(0, patient ? 5 : 3);
   ['de', 'en', 'ru', 'he'].forEach(function (l) {
     if (!others.length) { langs[l].related = ''; return; }
     langs[l].related = '<h2 class="related-h">' + esc(RELATED_LABEL[l]) + '</h2><ul class="related-list">'
@@ -336,7 +379,8 @@ function generateArticlePage(article, pageLang, allArticles) {
       }).join('') + '</ul>';
   });
 
-  var langButtons = ['de', 'en', 'ru', 'he'].map(function (l) {
+  var hasTranslation = !!(article.bodyEn || article.bodyRu || article.bodyHe);
+  var langButtons = (patient && !hasTranslation) ? '' : ['de', 'en', 'ru', 'he'].map(function (l) {
     return '<button type="button" onclick="setLang(\'' + l + '\')" id="btn-' + l + '" class="lang-btn">' + l.toUpperCase() + '</button>';
   }).join('<span class="lang-sep">\u00b7</span>');
 
@@ -344,6 +388,7 @@ function generateArticlePage(article, pageLang, allArticles) {
     '@context': 'https://schema.org',
     '@type': 'MedicalWebPage',
     headline: title,
+    audience: patient ? { '@type': 'MedicalAudience', audienceType: 'Patient' } : undefined,
     description: excerpt,
     author: { '@type': 'Person', name: author },
     datePublished: date,
@@ -404,6 +449,7 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '.article-body h2{font-family:\'Playfair Display\',serif;font-size:1.5rem;font-weight:400;margin:2rem 0 1rem;}\n'
 + '.article-body h3{font-family:\'Playfair Display\',serif;font-size:1.2rem;font-weight:400;margin:1.5rem 0 0.75rem;}\n'
 + '.article-body a{color:var(--bordeaux);text-decoration:underline;word-break:break-word;}\n'
++ '.article-body ul.md-list{margin:0 0 1.2rem 1.4rem;} .article-body ul.md-list li{margin-bottom:.35rem;} [dir="rtl"] .article-body ul.md-list{margin:0 1.4rem 1.2rem 0;}\n'
 + '.article-body hr{border:none;border-top:1px solid rgba(42,26,26,0.15);margin:2rem 0;}\n'
 + '.action-buttons{display:flex;flex-wrap:wrap;gap:0.75rem;margin:2.5rem 0 1rem;}\n'
 + '.action-btn{background:var(--bordeaux);color:var(--beige);padding:0.7rem 1.4rem;font-size:0.82rem;letter-spacing:0.04em;text-decoration:none;display:inline-block;}\n'
@@ -430,8 +476,8 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '<nav class="nav">\n'
 + '  <a href="/" class="nav-logo">Vascular Access <em>Talk</em></a>\n'
 + '  <div class="nav-right">\n'
-+ '    <div class="lang-switcher">' + langButtons + '</div>\n'
-+ '    <a href="/" class="nav-back" id="nav-back">' + esc(BTN_LABELS[pageLang].back) + '</a>\n'
++ (langButtons ? '    <div class="lang-switcher">' + langButtons + '</div>\n' : '')
++ '    <a href="' + homeHref + '" class="nav-back" id="nav-back">' + esc(BTN_LABELS[pageLang].back) + '</a>\n'
 + '  </div>\n'
 + '</nav>\n'
 + '<article class="article-wrap">\n'
@@ -443,7 +489,7 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '  ' + buttonHtml + '\n'
 + (langs[pageLang].related ? '  <nav class="related" id="related">' + langs[pageLang].related + '</nav>\n' : '')
 + '  <div class="article-footer">\n'
-+ '    <a href="/" class="back-link" id="back-list">' + esc(BTN_LABELS[pageLang].backList) + '</a>\n'
++ '    <a href="' + homeHref + '" class="back-link" id="back-list">' + esc(patient ? (pageLang === 'en' ? '\u2190 All patient information' : '\u2190 Alle Patienteninformationen') : BTN_LABELS[pageLang].backList) + '</a>\n'
 + '    <a href="https://www.linkedin.com/sharing/share-offsite/?url=' + pageUrl + '" target="_blank" rel="noopener" class="li-btn" id="share-btn">' + esc(BTN_LABELS[pageLang].share) + '</a>\n'
 + '  </div>\n'
 + '</article>\n'
@@ -478,6 +524,7 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '      if (ab && l.btn[map[k]]) { ab.textContent = l.btn[map[k]]; }\n'
 + '    }\n'
 + '    var nav = { "nav-back": "back", "back-list": "backList", "share-btn": "share" };\n'
++ (patient ? '    delete nav["back-list"];\n' : '') + '\n'
 + '    for (var id in nav) {\n'
 + '      var el = document.getElementById(id);\n'
 + '      if (el && l.btn[nav[id]]) { el.textContent = l.btn[nav[id]]; }\n'
@@ -507,6 +554,72 @@ function generateArticlePage(article, pageLang, allArticles) {
   return { slug: slug, html: html };
 }
 
+// ── Übersicht „Wissen für Patienten“ (/patienten/) ─────────
+
+function generatePatientIndex(list) {
+  list = sortArticles(list);
+  var groups = PATIENT_BLOCKS.concat(['Weitere Themen']).map(function (b) {
+    return { name: b, items: list.filter(function (a) {
+      return b === 'Weitere Themen' ? PATIENT_BLOCKS.indexOf(a.pblock) < 0 : a.pblock === b;
+    }) };
+  }).filter(function (g) { return g.items.length; });
+  var url = SITE + '/patienten/';
+  var desc = 'Verst\u00e4ndliche Informationen zum Dialyseshunt f\u00fcr Patienten und Angeh\u00f6rige: Shuntarten, Shuntreifung, Probleme und Leben mit dem Shunt \u2013 vom Gef\u00e4\u00dfchirurgen erkl\u00e4rt.';
+  var schema = safeJson({
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: PATIENT_LABEL, description: desc, url: url, inLanguage: 'de',
+    audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
+    publisher: { '@type': 'Organization', name: 'Vascular Access Talk', url: SITE },
+    hasPart: list.map(function (a) { return { '@type': 'MedicalWebPage', name: a.title, url: SITE + dePath(a) }; })
+  });
+  var body = groups.map(function (g) {
+    return '<section class="p-group"><h2>' + esc(g.name) + '</h2><ul class="p-list">' + g.items.map(function (a) {
+      return '<li><a href="' + dePath(a) + '"><span class="p-t">' + esc(a.title || a.titleEn || '') + '</span>'
+        + (a.excerpt ? '<span class="p-e">' + esc(a.excerpt) + '</span>' : '') + '</a></li>';
+    }).join('') + '</ul></section>';
+  }).join('\n');
+  return '<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="UTF-8">\n'
++ '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
++ '<title>Dialyseshunt: Wissen f\u00fcr Patienten \u2013 Vascular Access Talk</title>\n'
++ '<meta name="description" content="' + esc(desc) + '">\n'
++ '<link rel="canonical" href="' + url + '">\n'
++ '<meta property="og:title" content="Dialyseshunt: Wissen f\u00fcr Patienten">\n'
++ '<meta property="og:description" content="' + esc(desc) + '">\n'
++ '<meta property="og:url" content="' + url + '">\n<meta property="og:locale" content="de_DE">\n<meta property="og:type" content="website">\n'
++ '<script type="application/ld+json">\n' + schema + '\n<\/script>\n'
++ '<link rel="preconnect" href="https://fonts.bunny.net">\n'
++ '<link href="https://fonts.bunny.net/css2?family=playfair-display:ital,wght@0,400;0,600;1,400&family=lora:ital,wght@0,400;0,500;1,400&family=jost:wght@300;400;500&display=swap" rel="stylesheet">\n'
++ '<style>\n'
++ ':root{--bordeaux:#4d1520;--bordeaux-d:#2a0a0e;--gold:#b08a50;--beige:#f2ece0;--text:#2a1a1a;}\n'
++ '*{box-sizing:border-box;margin:0;padding:0;}\n'
++ 'body{font-family:\'Jost\',sans-serif;background:var(--beige);color:var(--text);line-height:1.7;}\n'
++ '.nav{background:var(--bordeaux-d);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);flex-wrap:wrap;gap:0.75rem;}\n'
++ '.nav-logo{font-family:\'Playfair Display\',serif;font-size:1.25rem;color:var(--beige);text-decoration:none;} .nav-logo em{color:var(--gold);font-style:italic;}\n'
++ '.nav-back{color:rgba(242,236,224,0.6);text-decoration:none;font-size:0.8rem;letter-spacing:0.1em;} .nav-back:hover{color:var(--gold);}\n'
++ '.wrap{max-width:760px;margin:3rem auto;padding:0 1.5rem 4rem;}\n'
++ '.eyebrow{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}\n'
++ 'h1{font-family:\'Playfair Display\',serif;font-size:2.25rem;font-weight:400;line-height:1.25;margin-bottom:1rem;}\n'
++ '.intro{font-family:\'Lora\',serif;font-size:1.05rem;line-height:1.8;margin-bottom:.8rem;}\n'
++ '.author{font-size:.85rem;color:#8a7060;padding-bottom:1.5rem;border-bottom:1px solid rgba(42,26,26,0.1);margin-bottom:2rem;}\n'
++ '.p-group{margin-bottom:2.2rem;} .p-group h2{font-family:\'Playfair Display\',serif;font-size:1.4rem;font-weight:400;margin-bottom:.8rem;}\n'
++ '.p-list{list-style:none;border-left:3px solid var(--gold);background:rgba(77,21,32,0.04);}\n'
++ '.p-list li{border-bottom:1px solid rgba(42,26,26,0.08);} .p-list li:last-child{border-bottom:none;}\n'
++ '.p-list a{display:block;padding:.9rem 1.2rem;text-decoration:none;color:inherit;} .p-list a:hover{background:rgba(77,21,32,0.05);}\n'
++ '.p-t{display:block;font-family:\'Lora\',serif;font-size:1.05rem;color:var(--bordeaux);} .p-e{display:block;font-size:.88rem;color:#6a5a50;margin-top:.2rem;}\n'
++ '.note{font-size:.85rem;color:#8a7060;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(42,26,26,0.1);}\n'
++ '<\/style>\n'
++ '<!-- Privacy-friendly analytics by Plausible -->\n<script async src="https://plausible.io/js/pa-aDB8Ehh5xOrVykRMDJ3bp.js"></script>\n<script>\n  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};\n  plausible.init()\n</script>\n'
++ '</head>\n<body>\n'
++ '<nav class="nav"><a href="/" class="nav-logo">Vascular Access <em>Talk</em></a><a href="/" class="nav-back">\u2190 Zur Startseite</a></nav>\n'
++ '<main class="wrap">\n'
++ '  <p class="eyebrow">Patienteninformation</p>\n'
++ '  <h1>' + esc(PATIENT_LABEL) + '</h1>\n'
++ '  <p class="intro">Verst\u00e4ndliche Informationen rund um den Dialyseshunt \u2013 f\u00fcr Patientinnen und Patienten, ihre Angeh\u00f6rigen und alle, die sich auf eine Shuntoperation vorbereiten.</p>\n'
++ '  <p class="author">Dr. V. Matoussevitch \u00b7 Facharzt f\u00fcr Gef\u00e4\u00dfchirurgie \u00b7 \u00fcber 20 Jahre Erfahrung in der Dialysezugangschirurgie</p>\n'
++ body + '\n'
++ '  <p class="note">Die Beitr\u00e4ge dienen der allgemeinen medizinischen Information und ersetzen keine individuelle \u00e4rztliche Beratung.</p>\n'
++ '</main>\n</body>\n</html>';
+}
+
 // ── Sitemap ───────────────────────────────────────────────
 
 function generateSitemap(articles) {
@@ -520,6 +633,9 @@ function generateSitemap(articles) {
     + '<xhtml:link rel="alternate" hreflang="x-default" href="' + SITE + '/en/symposium/"/>';
   urls.push('<url><loc>' + SITE + '/symposium/</loc><changefreq>weekly</changefreq><priority>0.9</priority>' + symAlt + '</url>');
   urls.push('<url><loc>' + SITE + '/en/symposium/</loc><changefreq>weekly</changefreq><priority>0.9</priority>' + symAlt + '</url>');
+  if (articles.some(isPatient)) {
+    urls.push('<url><loc>' + SITE + '/patienten/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>');
+  }
   articles.forEach(function (a) {
     var lastmod = a.date || new Date().toISOString().split('T')[0];
     var de = SITE + dePath(a);
@@ -704,12 +820,12 @@ async function build() {
   }
 
   var indexSrc = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
-  fs.writeFileSync(path.join(DIST, 'index.html'), prerenderIndex(indexSrc, articles, 'de'));
+  fs.writeFileSync(path.join(DIST, 'index.html'), prerenderIndex(indexSrc, articles.filter(function (a) { return !isPatient(a); }), 'de'));
   console.log('Written:', path.join(DIST, 'index.html'));
 
   // Englische Startseite unter /en/
   fs.mkdirSync(path.join(DIST, 'en'), { recursive: true });
-  fs.writeFileSync(path.join(DIST, 'en', 'index.html'), prerenderIndex(indexSrc, articles, 'en'));
+  fs.writeFileSync(path.join(DIST, 'en', 'index.html'), prerenderIndex(indexSrc, articles.filter(function (a) { return !isPatient(a); }), 'en'));
   console.log('Written:', path.join(DIST, 'en', 'index.html'));
 
   var adminDst = path.join(DIST, 'admin');
@@ -755,7 +871,7 @@ async function build() {
   var enArticleDir = path.join(DIST, 'en', 'article');
   articles.forEach(function (article) {
     var page = generateArticlePage(article, 'de', articles);
-    var dir = path.join(artikelDir, page.slug);
+    var dir = path.join(DIST, dePath(article));
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), page.html);
     console.log('Written:', path.join(dir, 'index.html'));
@@ -763,19 +879,27 @@ async function build() {
     // Englische Version mit eigener Adresse, sofern übersetzt
     if (hasEn(article)) {
       var enPage = generateArticlePage(article, 'en', articles);
-      var enDir = path.join(enArticleDir, enPage.slug);
+      var enDir = path.join(DIST, enPath(article));
       fs.mkdirSync(enDir, { recursive: true });
       fs.writeFileSync(path.join(enDir, 'index.html'), enPage.html);
       console.log('Written:', path.join(enDir, 'index.html'));
     }
   });
 
+  // Übersichtsseite der Patienteninformationen
+  var patientList = articles.filter(isPatient);
+  if (patientList.length) {
+    fs.mkdirSync(path.join(DIST, 'patienten'), { recursive: true });
+    fs.writeFileSync(path.join(DIST, 'patienten', 'index.html'), generatePatientIndex(patientList));
+    console.log('Written:', path.join(DIST, 'patienten', 'index.html'));
+  }
+
   // Alte, abgeschnittene Adressen dauerhaft (301) auf die neuen weiterleiten,
   // damit bereits geteilte Links weiter funktionieren
   var redirects = [];
   articles.forEach(function (a) {
-    var pairs = [['/artikel/', a.title || a.titleEn || 'artikel']];
-    if (hasEn(a)) pairs.push(['/en/article/', a.titleEn]);
+    var pairs = [[isPatient(a) ? '/patienten/' : '/artikel/', a.title || a.titleEn || 'artikel']];
+    if (hasEn(a)) pairs.push([isPatient(a) ? '/en/patients/' : '/en/article/', a.titleEn]);
     pairs.forEach(function (p) {
       var oldSlug = legacySlugify(p[1]), newSlug = slugify(p[1]);
       if (oldSlug === newSlug) return;
