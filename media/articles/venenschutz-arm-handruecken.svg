@@ -28,7 +28,7 @@
 <path d="M290,756 C302,700 310,620 312,540 C313,500 314,460 310,400" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M310,400 C306,340 300,280 292,220" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity="0.7"/>
 <path d="M212,538 C240,512 280,480 312,458" fill="none" stroke="#2f6fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M262,750 C258,680 256,600 254,512" fill="none" stroke="#2f6fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M262,766 C258,690 252,600 250,505" fill="none" stroke="#2f6fa8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M214,700 C245,714 280,714 306,700" fill="none" stroke="#4d1520" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
 <path d="M178,130 L170,130 L170,465 L178,465" fill="none" stroke="#b08a50" stroke-width="2"/>
 <text x="160" y="302" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#2a1a1a" text-anchor="end">Oberarm</text>
