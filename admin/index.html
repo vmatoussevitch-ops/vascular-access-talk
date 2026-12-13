@@ -315,6 +315,8 @@ body{margin:0;padding:0;background:var(--beige-dd);min-height:100vh;}
 
         <!-- NEW ARTICLE -->
         <div class="tab-panel active" id="tab-new">
+          <div class="form-group"><label class="form-label">Bereich</label><select class="form-select" id="f-section" onchange="document.getElementById('f-pblock-wrap').style.display=this.value==='patienten'?'block':'none'"><option value="">Blog (Fachartikel)</option><option value="patienten">Wissen für Patienten</option></select></div>
+          <div class="form-group" id="f-pblock-wrap" style="display:none"><label class="form-label">Themenblock (Patienten)</label><select class="form-select" id="f-pblock"><option>Grundlagen</option><option>Shuntarten</option><option>Probleme und Behandlung</option><option>Leben mit dem Shunt</option></select></div>
           <div class="form-group"><label class="form-label">Kategorie</label><select class="form-select" id="f-cat"></select></div>
           <!-- Language tabs -->
           <div style="margin-bottom:1.5rem;">
@@ -1215,6 +1217,8 @@ function saveArticle() {
   const a = {
     id: Date.now(),
     cat: document.getElementById('f-cat').value,
+    section: document.getElementById('f-section').value,
+    pblock: document.getElementById('f-section').value === 'patienten' ? document.getElementById('f-pblock').value : '',
     title: primaryTitle, excerpt: primaryExcerpt,
     body: getArtField('f-body'),
     date: document.getElementById('f-date').value || new Date().toISOString().split('T')[0],
@@ -1243,6 +1247,8 @@ function saveArticle() {
 function editArticle(i) {
   const a = articles[i];
   document.getElementById('f-cat').value=a.cat; document.getElementById('f-title').value=a.title||'';
+  document.getElementById('f-section').value=a.section||''; document.getElementById('f-pblock').value=a.pblock||'Grundlagen';
+  document.getElementById('f-pblock-wrap').style.display=a.section==='patienten'?'block':'none';
   document.getElementById('f-excerpt').value=a.excerpt||''; document.getElementById('f-body').value=a.body||'';
   document.getElementById('f-date').value=a.date; document.getElementById('f-author').value=a.author||'';
   document.getElementById('f-edit-id').value=String(a.id);
@@ -1268,6 +1274,8 @@ function clearForm() {
   ].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
   document.getElementById('f-author').value = document.getElementById('author-name').textContent||'Dr. V. Matoussevitch';
   document.getElementById('f-cat').selectedIndex=0;
+  document.getElementById('f-section').value=''; document.getElementById('f-pblock').selectedIndex=0;
+  document.getElementById('f-pblock-wrap').style.display='none';
   document.getElementById('f-date').value=new Date().toISOString().split('T')[0];
   const img=document.getElementById('img-preview'); img.src=''; img.style.display='none';
   document.getElementById('cancel-edit-btn').style.display='none';

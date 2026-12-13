@@ -12,7 +12,8 @@ async function loadArticlesFromGitHub() {
     const r = await fetch('/.netlify/functions/articles');
     if (!r.ok) throw new Error('Failed to load: ' + r.status);
     const data = await r.json();
-    articles = (data.articles || []).map(normalizeArticle);
+    // Patienteninformationen haben eine eigene Rubrik (/patienten/) und erscheinen nicht im Blog
+    articles = (data.articles || []).map(normalizeArticle).filter(a => a.section !== 'patienten');
     window._githubSha = data.sha;
     console.log('Loaded', articles.length, 'articles');
     return true;
@@ -378,6 +379,7 @@ body.rtl .sym-count{margin-left:0;margin-right:auto;padding-left:0;padding-right
   <ul class="nav-links">
     <li><a href="/symposium/" style="color:var(--gold-l);">Symposium 2026</a></li>
     <li><a href="#artikel" data-i18n="nav.articles">Artikel</a></li>
+    <li><a href="/patienten/" data-i18n="nav.patients">Für Patienten</a></li>
     <li><a href="#themen" data-i18n="nav.topics">Themen</a></li>
     <li><a href="#newsletter" data-i18n="nav.newsletter">Newsletter</a></li>
     <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
@@ -681,7 +683,7 @@ Postfach 20 04 44, 40102 Düsseldorf<br>
 // ═══════════════════════════════════════════════════════
 const TRANSLATIONS = {
   de: {
-    'nav.articles':'Artikel','nav.topics':'Themen','nav.newsletter':'Newsletter','nav.contact':'Kontakt',
+    'nav.articles':'Artikel','nav.patients':'Für Patienten','nav.topics':'Themen','nav.newsletter':'Newsletter','nav.contact':'Kontakt',
     'hero.eyebrow':'Vascular Access Surgery · Dialyseshuntchirurgie',
     'hero.title':'Vascular<br><em>Access Talk</em>',
     'sym.label':'Anmeldung geöffnet','sym.title':'11. Kölner Dialyseshunt-Symposium','sym.meta':'16./17. Dezember 2026 · Uniklinik Köln','sym.sub':'Workshops am Modell · Fachvorträge · CME anerkannt: 10 + 6 Punkte','sym.cta':'Programm & Anmeldung','hero.desc':'Ein persönlicher Fachblog über Dialysezugänge, Shuntchirurgie, Komplikationen und klinische Entscheidungen – aus der täglichen Praxis eines Gefäßchirurgen.',
@@ -696,7 +698,7 @@ const TRANSLATIONS = {
     'empty.articles':'Bald verfügbar – neue Beiträge erscheinen in Kürze.',
   },
   en: {
-    'nav.articles':'Articles','nav.topics':'Topics','nav.newsletter':'Newsletter','nav.contact':'Contact',
+    'nav.articles':'Articles','nav.patients':'For patients','nav.topics':'Topics','nav.newsletter':'Newsletter','nav.contact':'Contact',
     'hero.eyebrow':'Vascular Access Surgery',
     'hero.title':'Vascular<br><em>Access Talk</em>',
     'sym.label':'Registration open','sym.title':'11th Cologne Dialysis Access Symposium','sym.meta':'16–17 December 2026 · University Hospital Cologne','sym.sub':'Hands-on workshops · Lectures · Held in German','sym.cta':'Programme & registration','hero.desc':'An independent professional blog on dialysis vascular access, surgical and endovascular techniques, complications, and clinical decision-making — sharing insights from over 20 years of experience in vascular access surgery.',
@@ -712,7 +714,7 @@ const TRANSLATIONS = {
     'empty.articles':'Coming soon – new articles will appear here shortly.',
   },
   ru: {
-    'nav.articles':'Статьи','nav.topics':'Темы','nav.newsletter':'Рассылка','nav.contact':'Контакт',
+    'nav.articles':'Статьи','nav.patients':'Пациентам','nav.topics':'Темы','nav.newsletter':'Рассылка','nav.contact':'Контакт',
     'hero.eyebrow':'Сосудистый доступ · Хирургия диализного шунта',
     'hero.title':'Vascular<br><em>Access Talk</em>',
     'sym.label':'Регистрация открыта','sym.title':'11-й Кёльнский симпозиум по диализному доступу','sym.meta':'16–17 декабря 2026 · Университетская клиника Кёльна','sym.sub':'Воркшопы на моделях · Доклады · На немецком языке','sym.cta':'Программа и регистрация','hero.desc':'Личный профессиональный блог о диализном доступе, хирургии шунтов, осложнениях и клинических решениях – из ежедневной практики сосудистого хирурга.',
@@ -728,7 +730,7 @@ const TRANSLATIONS = {
     'empty.articles':'Скоро – новые статьи появятся здесь в ближайшее время.',
   },
   he: {
-    'nav.articles':'מאמרים','nav.topics':'נושאים','nav.newsletter':'ניוזלטר','nav.contact':'צור קשר',
+    'nav.articles':'מאמרים','nav.patients':'למטופלים','nav.topics':'נושאים','nav.newsletter':'ניוזלטר','nav.contact':'צור קשר',
     'hero.eyebrow':'גישה וסקולרית · כירורגיית שאנט דיאליזה',
     'hero.title':'Vascular<br><em>Access Talk</em>',
     'sym.label':'ההרשמה פתוחה','sym.title':'הסימפוזיון ה־11 בקלן לגישה לדיאליזה','sym.meta':'16–17 בדצמבר 2026 · בית החולים האוניברסיטאי קלן','sym.sub':'סדנאות מעשיות · הרצאות · בשפה הגרמנית','sym.cta':'תוכנית והרשמה','hero.desc':'מאמרים על גישה לדיאליזה, ניהול סיבוכים ומחקר עדכני – לכירורגים, נפרולוגים, צוות רפואי ומטופלים.',
@@ -1270,7 +1272,7 @@ function saveSettings() {
 // I18N ADMIN
 // ═══════════════════════════════════════════════════════
 const I18N_LABELS = {
-  'nav.articles':'Navigation – Artikel','nav.topics':'Navigation – Themen',
+  'nav.articles':'Navigation – Artikel','nav.patients':'Navigation – Für Patienten','nav.topics':'Navigation – Themen',
   'nav.newsletter':'Navigation – Newsletter','nav.contact':'Navigation – Kontakt',
   'hero.eyebrow':'Startseite – Kleiner Text oben','hero.desc':'Startseite – Beschreibungstext',
   'hero.disclaimer':'Startseite – Haftungshinweis','hero.cta':'Startseite – Button Text',
