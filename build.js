@@ -316,7 +316,9 @@ function generateArticlePage(article, pageLang, allArticles) {
   // metaDesc/metaDescEn überschreiben Titel bzw. Kurztext nur für <title>, og: und Schema.
   // Die Überschrift (H1) und die Adresse (Slug) bleiben unverändert.
   var seoTitle = cleanTitle(pageLang === 'en' ? article.seoTitleEn : article.seoTitle) || title;
-  var titleTag = (seoTitle + ' \u2013 Vascular Access Talk').length <= 70 ? seoTitle + ' \u2013 Vascular Access Talk' : seoTitle;
+  // Enthält der Suchtitel den Seitennamen schon (z. B. „… | Vascular Access Talk“), wird nichts angehängt
+  var titleTag = /vascular access talk/i.test(seoTitle) ? seoTitle
+    : (seoTitle + ' \u2013 Vascular Access Talk').length <= 70 ? seoTitle + ' \u2013 Vascular Access Talk' : seoTitle;
   var excerpt = metaDescription(pageLang === 'en'
     ? (article.metaDescEn || article.excerptEn || article.excerpt || '')
     : (article.metaDesc || article.excerpt || article.excerptEn || ''));
@@ -327,6 +329,8 @@ function generateArticlePage(article, pageLang, allArticles) {
   var date = article.date || '';
   var author = article.author || 'Dr. V. Matoussevitch';
   var img = article.img && (article.img.indexOf('data:image') === 0 || /\.(jpg|jpeg|png|webp)$/i.test(article.img)) ? article.img : '';
+  // Vorschaubild für LinkedIn & Co. (og:image) ohne Titelbild auf der Seite: Feld ogImg
+  var ogImg = article.ogImg && /\.(jpg|jpeg|png|webp)$/i.test(article.ogImg) ? article.ogImg : img;
 
   // Beschriftungen der Aktions-Buttons je Sprache
   var BTN_LABELS = {
@@ -420,7 +424,7 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '<meta property="og:locale" content="' + (pageLang === 'en' ? 'en_US' : 'de_DE') + '">\n'
 + '<meta property="og:type" content="article">\n'
 + '<meta property="og:site_name" content="Vascular Access Talk">\n'
-+ (img ? '<meta property="og:image" content="' + esc(img) + '">\n' : '')
++ (ogImg ? '<meta property="og:image" content="' + esc(ogImg) + '">\n' : '')
 + '<meta property="article:published_time" content="' + esc(date) + '">\n'
 + '<script type="application/ld+json">\n' + schema + '\n<\/script>\n'
 + '<link rel="preconnect" href="https://fonts.bunny.net">\n'

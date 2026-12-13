@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 820" width="800" height="820"><rect width="800" height="820" fill="#faf6ef"/><g transform="translate(0,10)">
+<path d="M30,110 C150,115 260,125 330,140 C430,150 530,160 600,165 C640,160 690,150 740,160 C775,170 780,230 745,242 C700,252 650,245 600,240 C530,242 430,250 330,262 C250,275 150,290 30,292 Z" fill="#f4e0d3" stroke="#c9a08a" stroke-width="2"/>
+<path d="M30,225 C150,228 250,225 330,215" fill="none" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+<path d="M330,215 C420,235 520,232 600,228" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<path d="M330,215 C420,200 520,195 600,195" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<path d="M600,195 C650,195 690,205 700,212 C690,222 650,228 600,228" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<path d="M600,178 C520,175 430,168 330,160 C250,150 150,140 30,140" fill="none" stroke="#2f6fa8" stroke-width="5" stroke-linecap="round"/>
+<path d="M150,222.2 L158,227 L150,231.8 Z" fill="#ffffff"/>
+<path d="M149,219.2 L162,227 L149,234.8 Z" fill="#c0392b"/>
+<path d="M450,224.2 L458,229 L450,233.8 Z" fill="#ffffff"/>
+<path d="M449,221.2 L462,229 L449,236.8 Z" fill="#c0392b"/>
+<path d="M470,193.2 L478,198 L470,202.8 Z" fill="#ffffff"/>
+<path d="M469,190.2 L482,198 L469,205.8 Z" fill="#c0392b"/>
+<path d="M470,163.6 L461,169 L470,174.4 Z" fill="#2f6fa8"/>
+<path d="M250,145.6 L241,151 L250,156.4 Z" fill="#2f6fa8"/>
+<path d="M110,135.6 L101,141 L110,146.4 Z" fill="#2f6fa8"/>
+<text x="20" y="40" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#4d1520" text-anchor="start">Normaler Blutfluss</text>
+<line x1="240" y1="148" x2="215" y2="102" stroke="#8a7060" stroke-width="1.2"/>
+<text x="215" y="74" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Vene</text>
+<text x="215" y="94" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#6a5a50" text-anchor="middle">Blut zurück zum Herzen</text>
+<line x1="470" y1="234" x2="500" y2="298" stroke="#8a7060" stroke-width="1.2"/>
+<text x="500" y="318" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Arterie</text>
+<text x="500" y="338" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#6a5a50" text-anchor="middle">Blut vom Herzen in die Hand</text>
+<text x="32" y="322" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#8a7060" text-anchor="start">← Richtung Herz</text>
+</g><line x1="30" y1="400" x2="770" y2="400" stroke="#e5dccf" stroke-width="2"/><g transform="translate(0,415)">
+<path d="M30,110 C150,115 260,125 330,140 C430,150 530,160 600,165 C640,160 690,150 740,160 C775,170 780,230 745,242 C700,252 650,245 600,240 C530,242 430,250 330,262 C250,275 150,290 30,292 Z" fill="#f4e0d3" stroke="#c9a08a" stroke-width="2"/>
+<path d="M30,225 C150,228 250,225 330,215" fill="none" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+<path d="M330,215 C420,235 520,232 600,228" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<path d="M330,215 C420,200 500,196 572,195" fill="none" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+<path d="M572,195 C585,195 595,195 600,195" fill="none" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M600,195 C650,195 690,205 700,212 C690,222 650,228 600,228" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<path d="M600,178 C590,178 582,178 574,178" fill="none" stroke="#2f6fa8" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 4"/>
+<path d="M574,179 C520,176 430,168 330,160 C250,150 150,140 30,140" fill="none" stroke="#2f6fa8" stroke-width="14" stroke-linecap="round"/>
+<path d="M572,195 L572,182" stroke="#7a3c6e" stroke-width="7" stroke-linecap="round"/>
+<circle cx="572" cy="188" r="13" fill="none" stroke="#b08a50" stroke-width="2.5"/>
+<path d="M150,222.2 L158,227 L150,231.8 Z" fill="#ffffff"/>
+<path d="M149,219.2 L162,227 L149,234.8 Z" fill="#c0392b"/>
+<path d="M450,224.2 L458,229 L450,233.8 Z" fill="#ffffff"/>
+<path d="M449,221.2 L462,229 L449,236.8 Z" fill="#c0392b"/>
+<path d="M470,193.2 L478,198 L470,202.8 Z" fill="#ffffff"/>
+<path d="M469,190.2 L482,198 L469,205.8 Z" fill="#c0392b"/>
+<path d="M470,162.4 L459,169 L470,175.6 Z" fill="#ffffff"/>
+<path d="M250,144.4 L239,151 L250,157.6 Z" fill="#ffffff"/>
+<path d="M110,134.4 L99,141 L110,147.6 Z" fill="#ffffff"/>
+<text x="20" y="40" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#4d1520" text-anchor="start">Nach Anlage eines Dialyseshunts</text>
+<line x1="572" y1="174" x2="560" y2="102" stroke="#8a7060" stroke-width="1.2"/>
+<text x="560" y="74" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Shunt-Verbindung</text>
+<text x="560" y="94" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#6a5a50" text-anchor="middle">Arterie ↔ Vene</text>
+<line x1="240" y1="148" x2="215" y2="102" stroke="#8a7060" stroke-width="1.2"/>
+<text x="215" y="74" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#2a1a1a" text-anchor="middle">Erweiterte Shuntvene</text>
+<text x="215" y="94" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#6a5a50" text-anchor="middle">hier wird später punktiert</text>
+<text x="400" y="320" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#6a5a50" text-anchor="middle">Mehr Blut fließt direkt aus der Arterie in die Vene:</text>
+<text x="400" y="340" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#6a5a50" text-anchor="middle">die Vene wird weiter und kräftiger.</text>
+<text x="32" y="322" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#8a7060" text-anchor="start">← Richtung Herz</text>
+</g><g transform="translate(0,785)"><text x="30" y="0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#c0392b" text-anchor="start">■</text><text x="50" y="0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#2a1a1a" text-anchor="start">Arterie</text><text x="140" y="0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" fill="#2f6fa8" text-anchor="start">■</text><text x="160" y="0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#2a1a1a" text-anchor="start">Vene</text><text x="770" y="0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#a89888" text-anchor="end">vascularaccesstalk.com</text></g></svg>
