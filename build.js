@@ -367,7 +367,7 @@ function generateArticlePage(article, pageLang, allArticles) {
   var RELATED_LABEL = patient
     ? { de: 'Weitere Patienteninformationen', en: 'More patient information', ru: 'Другие материалы для пациентов', he: 'מידע נוסף למטופלים' }
     : { de: 'Weitere Artikel', en: 'More articles', ru: 'Другие статьи', he: 'מאמרים נוספים' };
-  var others = sortArticles(allArticles || []).filter(function (x) {
+  var others = (patient ? sortSeries : sortArticles)(allArticles || []).filter(function (x) {
     return x !== article && (x.id === undefined || x.id !== article.id) && isPatient(x) === patient;
   }).slice(0, patient ? 5 : 3);
   ['de', 'en', 'ru', 'he'].forEach(function (l) {
@@ -561,7 +561,7 @@ function generateArticlePage(article, pageLang, allArticles) {
 // ── Übersicht „Wissen für Patienten“ (/patienten/) ─────────
 
 function generatePatientIndex(list) {
-  list = sortArticles(list);
+  list = sortSeries(list);
   var groups = PATIENT_BLOCKS.concat(['Weitere Themen']).map(function (b) {
     return { name: b, items: list.filter(function (a) {
       return b === 'Weitere Themen' ? PATIENT_BLOCKS.indexOf(a.pblock) < 0 : a.pblock === b;
@@ -675,6 +675,11 @@ function fmtDateDe(d) {
 function fmtDateShort(d) {
   var m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? m[3] + '.' + m[2] + '.' + m[1] : String(d || '');
+}
+
+// Patienteninformationen: feste Reihenfolge der Serie, älteste zuerst (Nr. 01 bleibt oben)
+function sortSeries(list) {
+  return sortArticles(list).reverse();
 }
 
 function sortArticles(list) {
