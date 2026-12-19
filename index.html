@@ -103,6 +103,9 @@ nav{position:fixed;top:28px;left:0;right:0;z-index:200;background:var(--bordeaux
   .nav-logo{font-size:1rem;flex:1;}
   .nav-links{width:100%;justify-content:flex-end;gap:0.6rem;padding-bottom:0.4rem;}
   .nav-links li:not(:last-child):not(.m-keep){display:none;}
+  .nav-links a{white-space:nowrap;font-size:0.72rem;letter-spacing:0.08em;}
+  .nav-links{gap:1.2rem;flex-wrap:wrap;row-gap:0.3rem;}
+  .nav-links li:last-child{order:-1;width:100%;display:flex;justify-content:flex-end;}
   .lang-switcher{order:-1;}
   .bsd-bar{padding:0.25rem 1.5rem;}
   .nav-linkedin{display:none !important;}
@@ -384,7 +387,7 @@ body.rtl .sym-count{margin-left:0;margin-right:auto;padding-left:0;padding-right
   <div class="nav-logo" id="nav-logo">Vascular Access <span>Talk</span></div>
   <ul class="nav-links">
     <li><a href="/symposium/" style="color:var(--gold-l);">Symposium 2026</a></li>
-    <li><a href="#artikel" data-i18n="nav.articles">Artikel</a></li>
+    <li class="m-keep"><a href="/#artikel" data-i18n="nav.articles">Artikel</a></li>
     <li class="m-keep"><a href="/patienten/" data-i18n="nav.patients">Für Patienten</a></li>
     <li><a href="#themen" data-i18n="nav.topics">Themen</a></li>
     <li><a href="#newsletter" data-i18n="nav.newsletter">Newsletter</a></li>
@@ -857,7 +860,7 @@ function addCategory() {
   inp.value = ''; inp.focus();
 }
 function removeCatRow(btn) { btn.parentElement.remove(); }
-let topicFilter = null;
+var topicFilter = null;
 function setTopic(i) {
   const c = loadCategories()[i];
   topicFilter = (topicFilter === c) ? null : c;
