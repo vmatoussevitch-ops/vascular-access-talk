@@ -17,8 +17,11 @@ exports.handler = async (event, context) => {
     if (event.httpMethod === 'GET') {
       // Metadaten (sha) und Inhalt getrennt laden: die Contents-API liefert
       // den Inhalt nur bis 1 MB mit, der Raw-Abruf funktioniert bis 100 MB.
-      const meta = await (await fetch(URL, { headers: GH })).json();
-      const raw = await fetch(URL, { headers: { ...GH, 'Accept': 'application/vnd.github.raw' } });
+      // sha wird nur zum Speichern gebraucht; Fehler hier (z. B. API-Limit) dürfen das Lesen nicht verhindern
+      let meta = {};
+      try { meta = await (await fetch(URL, { headers: GH })).json(); } catch (e) {}
+      let raw = await fetch(URL, { headers: { ...GH, 'Accept': 'application/vnd.github.raw' } });
+      if (!raw.ok) raw = await fetch('https://raw.githubusercontent.com/vmatoussevitch-ops/vat-articles/main/articles.json');
       if (!raw.ok) throw new Error('articles.json konnte nicht geladen werden (' + raw.status + ')');
       const parsed = JSON.parse(await raw.text());
       return { statusCode: 200, headers: cors, body: JSON.stringify({ articles: parsed.articles || [], sha: meta.sha }) };
