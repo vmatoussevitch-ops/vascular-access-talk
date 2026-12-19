@@ -102,7 +102,7 @@ nav{position:fixed;top:28px;left:0;right:0;z-index:200;background:var(--bordeaux
   nav{flex-wrap:wrap;height:auto;padding:0.5rem 1.5rem;}
   .nav-logo{font-size:1rem;flex:1;}
   .nav-links{width:100%;justify-content:flex-end;gap:0.6rem;padding-bottom:0.4rem;}
-  .nav-links li:not(:last-child){display:none;}
+  .nav-links li:not(:last-child):not(.m-keep){display:none;}
   .lang-switcher{order:-1;}
   .bsd-bar{padding:0.25rem 1.5rem;}
   .nav-linkedin{display:none !important;}
@@ -172,6 +172,12 @@ section{padding:6rem 0;}
 .topic-list{list-style:none;}
 .topic-list li{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 0;border-bottom:1px solid var(--rule);cursor:pointer;transition:padding-left 0.2s;}
 .topic-list li:hover{padding-left:0.5rem;}
+@media(hover:none){.topic-list li:hover{padding-left:0;}}
+.topic-list li.active .topic-name-text{color:var(--bordeaux);font-weight:600;}
+#artikel{scroll-margin-top:110px;}
+.topic-filter-bar{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin:0 0 1.25rem;font-size:0.85rem;color:var(--muted);}
+.topic-filter-bar b{color:var(--bordeaux);font-weight:600;}
+.topic-filter-bar button{background:none;border:1px solid var(--bordeaux);color:var(--bordeaux);padding:0.25rem 0.7rem;font-size:0.75rem;cursor:pointer;font-family:inherit;}
 .topic-name-wrap{display:flex;align-items:center;gap:0.75rem;}
 .topic-dot{width:6px;height:6px;background:var(--bordeaux);border-radius:50%;flex-shrink:0;}
 .topic-name-text{font-family:'Lora',serif;font-size:0.95rem;color:var(--text);}
@@ -379,7 +385,7 @@ body.rtl .sym-count{margin-left:0;margin-right:auto;padding-left:0;padding-right
   <ul class="nav-links">
     <li><a href="/symposium/" style="color:var(--gold-l);">Symposium 2026</a></li>
     <li><a href="#artikel" data-i18n="nav.articles">Artikel</a></li>
-    <li><a href="/patienten/" data-i18n="nav.patients">Für Patienten</a></li>
+    <li class="m-keep"><a href="/patienten/" data-i18n="nav.patients">Für Patienten</a></li>
     <li><a href="#themen" data-i18n="nav.topics">Themen</a></li>
     <li><a href="#newsletter" data-i18n="nav.newsletter">Newsletter</a></li>
     <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
@@ -851,11 +857,19 @@ function addCategory() {
   inp.value = ''; inp.focus();
 }
 function removeCatRow(btn) { btn.parentElement.remove(); }
+let topicFilter = null;
+function setTopic(i) {
+  const c = loadCategories()[i];
+  topicFilter = (topicFilter === c) ? null : c;
+  renderTopicList(); renderBlog();
+  const sec = document.getElementById('artikel'); if (sec) sec.scrollIntoView({behavior:'smooth'});
+}
+function clearTopic() { topicFilter = null; renderTopicList(); renderBlog(); }
 function renderTopicList() {
   const cats = loadCategories();
   const el = document.getElementById('topic-list-dynamic');
   if (!el) return;
-  el.innerHTML = cats.map((c,i) => `<li><span class="topic-name-wrap"><span class="topic-dot"></span><span class="topic-name-text">${catLabel(c)}</span></span><span class="topic-count" id="cnt-cat-${i}">0</span></li>`).join('');
+  el.innerHTML = cats.map((c,i) => `<li role="button" tabindex="0" onclick="setTopic(${i})" onkeydown="if(event.key==='Enter')setTopic(${i})"${topicFilter===c?' class="active"':''}><span class="topic-name-wrap"><span class="topic-dot"></span><span class="topic-name-text">${catLabel(c)}</span></span><span class="topic-count" id="cnt-cat-${i}">0</span></li>`).join('');
   setTxt('stat-num-2', String(cats.length));
   updateCounts();
 }
@@ -1007,7 +1021,11 @@ function renderBlog() {
   const shareLabel = currentLang==='he'?'שתף':currentLang==='ru'?'Поделиться':currentLang==='en'?'Share':'Teilen';
   const isRTL = currentLang === 'he';
 
-  list.innerHTML = articles.map((a,i) => {
+  const shown = topicFilter ? articles.filter(a => a.cat === topicFilter) : articles;
+  const L = {de:['Thema','Alle Artikel anzeigen','Zu diesem Thema gibt es noch keine Artikel.'],en:['Topic','Show all articles','No articles on this topic yet.'],ru:['Тема','Показать все статьи','По этой теме пока нет статей.'],he:['נושא','הצג את כל המאמרים','אין עדיין מאמרים בנושא זה.']}[currentLang] || ['Thema','Alle Artikel anzeigen','Zu diesem Thema gibt es noch keine Artikel.'];
+  const bar = topicFilter ? `<div class="topic-filter-bar">${L[0]}: <b>${catLabel(topicFilter)}</b> <button type="button" onclick="clearTopic()">${L[1]}</button></div>` : '';
+  if (!shown.length) { list.innerHTML = bar + '<div class="empty-state">' + L[2] + '</div>'; }
+  else list.innerHTML = bar + shown.map((a,i) => {
     const locTitle = getLoc(a,'title');
     const locExcerpt = getLoc(a,'excerpt');
     const locBody = getLoc(a,'body');
