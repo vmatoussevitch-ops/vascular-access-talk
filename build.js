@@ -10,7 +10,7 @@ const DIST = path.join(process.cwd(), 'dist');
 function baseSlug(text) {
   return (text || '').toLowerCase()
     .replace(/[\u00e4\u00c4]/g, 'ae').replace(/[\u00f6\u00d6]/g, 'oe').replace(/[\u00fc\u00dc]/g, 'ue')
-    .replace(/\u00df/g, 'ss').replace(/[^a-z0-9]+/g, '-')
+    .replace(/\u00df/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
 

@@ -999,7 +999,7 @@ function parseMarkdown(text) {
 function slugify(text) {
   const s = (text||'').toLowerCase()
     .replace(/[äÄ]/g,'ae').replace(/[öÖ]/g,'oe').replace(/[üÜ]/g,'ue')
-    .replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-')
+    .replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')
     .replace(/^-+|-+$/g,'');
   if (s.length <= 80) return s;
   let cut = s.substring(0, 80);
