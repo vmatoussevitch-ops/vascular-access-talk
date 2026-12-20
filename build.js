@@ -65,8 +65,35 @@ function inline(s) {
 // Markdown -> HTML, executed in Node at build time
 // Zusätzliche Bilder: Platzhalter wie [Bild 1] / [Image 1] im Text werden durch
 // das entsprechende Bild ersetzt; nicht platzierte Bilder kommen ans Ende.
+// Fragen/Antworten aus Markdown: „## Frage?“ gefolgt von Absätzen/Listen bis zur nächsten Überschrift
+function faqFromMarkdown(md) {
+  var out = [], cur = null;
+  function plain(t) {
+    return t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|__|\*/g, '').replace(/^\s*[*-]\s+/, '').trim();
+  }
+  (md || '').split('\n').forEach(function (line) {
+    var t = line.trim();
+    var h = t.match(/^##\s+(.+\?)\s*$/);
+    if (h) { cur = { q: plain(h[1]), parts: [] }; out.push(cur); return; }
+    if (/^#{1,6}\s/.test(t) || t === '---') { cur = null; return; }
+    if (!cur || !t || /^\[(op[-\s]?)?(bild|image|foto|video)/i.test(t)) return;
+    cur.parts.push(plain(t));
+  });
+  return out.filter(function (q) { return q.parts.length; }).map(function (q) {
+    var a = q.parts.join(' ');
+    if (a.length > 900) a = a.substring(0, 900).replace(/\s+\S*$/, '') + ' …';
+    return { q: q.q, a: a };
+  });
+}
+// Alt-Text: kurzer Teil der Bildunterschrift (vor dem Doppelpunkt)
+function altFromCaption(c) {
+  c = (c || '').replace(/\*\*|\*/g, '');
+  var i = c.indexOf(':');
+  var a = (i >= 25 ? c.substring(0, i) : c).trim();
+  return a.length > 150 ? a.substring(0, 150).replace(/\s+\S*$/, '') + ' …' : a;
+}
 function figureHtml(src, caption) {
-  return '<figure class="article-figure"><img src="' + esc(src) + '" alt="' + esc(caption || '') + '" loading="lazy">' +
+  return '<figure class="article-figure"><img src="' + esc(src) + '" alt="' + esc(altFromCaption(caption)) + '" loading="lazy">' +
     (caption ? '<figcaption>' + inline(caption) + '</figcaption>' : '') + '</figure>';
 }
 // OP-Bilder: [OP-Bild 1 – Text] wird zunächst unscharf mit Hinweis gezeigt, Klick zeigt das Bild
@@ -79,7 +106,7 @@ var SENSITIVE_LABEL = {
 function sensitiveFigureHtml(src, caption, lang) {
   var lab = SENSITIVE_LABEL[lang] || SENSITIVE_LABEL.en;
   return '<figure class="article-figure sensitive-figure"><div class="sensitive-wrap">' +
-    '<img src="' + esc(src) + '" alt="' + esc(caption || lab[0]) + '" loading="lazy">' +
+    '<img src="' + esc(src) + '" alt="' + esc(altFromCaption(caption) || lab[0]) + '" loading="lazy">' +
     '<button type="button" class="sensitive-cover"><span class="sensitive-t">' + esc(lab[0]) + '</span>' +
     '<span class="sensitive-s">' + esc(lab[1]) + '</span></button></div>' +
     (caption ? '<figcaption>' + inline(caption) + '</figcaption>' : '') + '</figure>';
@@ -401,6 +428,16 @@ function generateArticlePage(article, pageLang, allArticles) {
     url: pageUrl
   });
 
+  // FAQ-Strukturdaten für Patienteninformationen: Zwischenüberschriften als Frage („## …?“) + folgender Text als Antwort
+  var faqSchema = '';
+  if (patient && pageLang === 'de') {
+    var faq = faqFromMarkdown(article.body || '');
+    if (faq.length >= 2) faqSchema = '<script type="application/ld+json">\n' + safeJson({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faq.map(function (q) { return { '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } }; })
+    }) + '\n<\/script>\n';
+  }
+
   // hreflang: beide Sprachversionen verweisen gegenseitig aufeinander
   var hreflang = enUrl
     ? '<link rel="alternate" hreflang="de" href="' + deUrl + '">\n'
@@ -427,6 +464,7 @@ function generateArticlePage(article, pageLang, allArticles) {
 + (ogImg ? '<meta property="og:image" content="' + esc(ogImg) + '">\n' : '')
 + '<meta property="article:published_time" content="' + esc(date) + '">\n'
 + '<script type="application/ld+json">\n' + schema + '\n<\/script>\n'
++ faqSchema
 + '<link rel="preconnect" href="https://fonts.bunny.net">\n'
 + '<link href="https://fonts.bunny.net/css2?family=playfair-display:ital,wght@0,400;0,600;1,400&family=lora:ital,wght@0,400;0,500;1,400&family=jost:wght@300;400;500&family=frank-ruhl-libre:wght@400;500&display=swap" rel="stylesheet">\n'
 + '<style>\n'
