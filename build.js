@@ -425,7 +425,9 @@ function generateArticlePage(article, pageLang, allArticles) {
     datePublished: date,
     inLanguage: pageLang,
     publisher: { '@type': 'Organization', name: 'Vascular Access Talk', url: SITE },
-    url: pageUrl
+    url: pageUrl,
+    // Bevorzugtes Vorschaubild für Google (Suchergebnis-Thumbnail)
+    primaryImageOfPage: (ogImg && ogImg.indexOf('data:') !== 0) ? { '@type': 'ImageObject', url: ogImg } : undefined
   });
 
   // FAQ-Strukturdaten für Patienteninformationen: Zwischenüberschriften als Frage („## …?“) + folgender Text als Antwort
@@ -453,6 +455,7 @@ function generateArticlePage(article, pageLang, allArticles) {
 + '<title>' + esc(titleTag) + '</title>\n'
 + '<meta name="description" content="' + esc(excerpt) + '">\n'
 + '<meta name="author" content="' + esc(author) + '">\n'
++ '<meta name="robots" content="max-image-preview:large">\n'
 + '<link rel="canonical" href="' + pageUrl + '">\n'
 + hreflang
 + '<meta property="og:title" content="' + esc(titleTag) + '">\n'
